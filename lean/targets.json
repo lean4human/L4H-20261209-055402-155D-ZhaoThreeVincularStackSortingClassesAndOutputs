@@ -24,6 +24,30 @@
           "value": "这个猜想确定了三种栈在接上 West 栈后恰好能排好同一批输入，并断言对其中每个输入，三种栈在第一遍给出的输出也相同。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=1 and n=2 a three-position pattern is impossible, so all inputs qualify and all three machines produce the same reverse word. Size zero is outside the source quantifier.",
+        "correspondence": {
+          "conclusion": "The three sorting classes are identical. For each input in this common class, the three first-stack output words are equal as lists.",
+          "correspondence": "The frozen target uses exactly the paper's ordered triples, positive sizes, and membership conditions. Pairwise equalities with the classical map on the left are equivalent to the two displayed chains.",
+          "definitions": "The paper's relative-order and adjacency conditions in §2.1 give the three pattern tests. Its right-greedy operation and the Knuth criterion in §3 give the stack maps and class membership.",
+          "hypotheses": "Take any n ≥ 1 and any one-line permutation of 1 through n. For the output comparisons the permutation also belongs to the classical 312 sorting class, as required in the second clause.",
+          "reviewer": "site-review-Nn1GKtcEyd5IxtGs8xf0fcs1PBoz62qbf4HHmTVHJho",
+          "scope": "Both clauses of Conjecture 5.1 are represented. The same paper also studies a Schröder enumeration for 23-1, preimage counts, periodic points, and pair avoidance in distinct passages.",
+          "source_statement": "William Zhao, Stack-sorting with Stacks Avoiding Vincular Patterns, arXiv:2410.17057v1, §5, p. 20, Conjecture 5.1. Its two displays specify sorting-class equality and equality of the first-stack outputs on that class."
+        },
+        "dependencies": "Mathlib supplies the list and set infrastructure. Mathematical correspondence to West sorting uses the Knuth criterion cited in Lemma 3.1. The proof submission depends on the separately pinned TrureTuring theorem.",
+        "domains": "Positive size n and permutations of 1 through n give exactly the sets S_n used by Zhao. Natural-number lists also represent the intermediate stack and output.",
+        "evidence": {
+          "audit_sha256": "ded61c06f39192c71f56363f2bc1ee1e74d84fdf310fd835421f3db27d0d40dd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d5ba23d03fdc77a4642c4be515de74f3aa23c0829709e092218a0e9f73b89d56"
+        },
+        "nonvacuity": "The increasing permutation lies in each class at every positive size. The permutation [2,4,1,3] has differing first outputs, which both contain classical 231, illustrating the specified domain.",
+        "preparer": "site-publication-7da2bd3fbc1583d900fe77d619508dd501cf9630",
+        "reviewer": "site-review-Nn1GKtcEyd5IxtGs8xf0fcs1PBoz62qbf4HHmTVHJho",
+        "source_sha256": "16f7976a79cba5893025584640fee49c0ebd2d34a5a7bc1681995d7d62b3190e",
+        "target_digest": "9eaa8bcf4b410f48366dcd1a375c42e4dfbf1d5872c5eecd4535a3b6c6fe170f"
+      },
       "source": {
         "authors": [
           "William Zhao"
@@ -34,7 +58,7 @@
         "revision": "7da2bd3fbc1583d900fe77d619508dd501cf9630",
         "sha256": "16f7976a79cba5893025584640fee49c0ebd2d34a5a7bc1681995d7d62b3190e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9eaa8bcf4b410f48366dcd1a375c42e4dfbf1d5872c5eecd4535a3b6c6fe170f"
     }
   }
