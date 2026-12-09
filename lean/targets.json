@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-055402-155D-ZhaoThreeVincularStackSortingClassesAndOutputs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 1$, prove that the three sorting classes coincide.\n\n$$\n\\operatorname{Sort}_n(\\mathrm{SC}_{312})\n= \\operatorname{Sort}_n(\\mathrm{SC}_{31\\text{-}2})\n= \\operatorname{Sort}_n(\\mathrm{SC}_{3\\text{-}12}).\n$$\n\nProve also that for every $\\tau\\in\\operatorname{Sort}_n(\\mathrm{SC}_{312})$ the three maps give the same output.\n\n$$\n\\mathrm{SC}_{312}(\\tau)\n= \\mathrm{SC}_{31\\text{-}2}(\\tau)\n= \\mathrm{SC}_{3\\text{-}12}(\\tau).\n$$",
+          "title": "Equal sorting classes and outputs of the 312, 31-2 and 3-12 stacks (Zhao’s Conjecture 5.1)",
+          "value": "The conjecture identifies three stacks that sort exactly the same inputs after a second pass through West's stack. It also asserts equality of their intermediate outputs on every such input."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $n\\ge 1$，以下三个排序类相等。\n\n$$\n\\operatorname{Sort}_n(\\mathrm{SC}_{312})\n= \\operatorname{Sort}_n(\\mathrm{SC}_{31\\text{-}2})\n= \\operatorname{Sort}_n(\\mathrm{SC}_{3\\text{-}12}).\n$$\n\n再证明对每个 $\\tau\\in\\operatorname{Sort}_n(\\mathrm{SC}_{312})$，三个映射的输出相同。\n\n$$\n\\mathrm{SC}_{312}(\\tau)\n= \\mathrm{SC}_{31\\text{-}2}(\\tau)\n= \\mathrm{SC}_{3\\text{-}12}(\\tau).\n$$",
+          "title": "规避 312、31-2 与 3-12 的栈的排序类与输出相同（Zhao 猜想 5.1）",
+          "value": "这个猜想确定了三种栈在接上 West 栈后恰好能排好同一批输入，并断言对其中每个输入，三种栈在第一遍给出的输出也相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "William Zhao"
+        ],
+        "locator": "Section 5, Conjecture 5.1, printed page 20 (arXiv:2410.17057v1).",
+        "path": "README.md",
+        "prior_credit": "William Zhao posed Conjecture 5.1 in 2024. His Corollary 2.3 already gives SC_312 = SC_(31-2) on every input. His Lemma 3.1 credits Knuth for the 231-avoidance criterion used to define the sorting classes. The TrureTuring project subsequently proved both clauses in D5.S3.Combinatorics.VincularStack.VincularStackThree.result at 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "7da2bd3fbc1583d900fe77d619508dd501cf9630",
+        "sha256": "16f7976a79cba5893025584640fee49c0ebd2d34a5a7bc1681995d7d62b3190e"
+      },
+      "state": "preparing",
+      "target_digest": "9eaa8bcf4b410f48366dcd1a375c42e4dfbf1d5872c5eecd4535a3b6c6fe170f"
+    }
+  }
 }
