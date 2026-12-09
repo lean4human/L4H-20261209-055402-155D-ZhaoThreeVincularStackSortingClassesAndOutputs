@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Stacks shorter than three have no witness. In a stack of length three, a 312 witness uses every entry, so both adjacencies automatically hold.",
+      "clause": "vincular-patterns",
+      "conclusion": "The PDF underlines 31 and 12 in the two different terms. The flags (false,false), (true,false), and (false,true) implement classical 312, 31-2, and 3-12 respectively.",
+      "definitions": "Section 2.1, pp. 3–4, defines vincular occurrence by relative order and adjacency at the underlined ranks. The comparisons assign ranks 3, 1, 2 to i, j, k, and each Boolean flag imposes the corresponding adjacency.",
+      "dependencies": "Strict index bounds make the default 0 in List.getD unreachable. Finite bounded quantifiers give the decidable test used by the stack recursion.",
+      "hypotheses": "The indices refer to the stack read top to bottom. Distinct entries come from the input permutation and ensure that relative ranks in a witnessed triple are unambiguous.",
+      "nonvacuity": "The stack word [3,1,4,2] has the witness [3,1,2] with the first pair adjacent. Its last pair is separated by 4, and the word has no other 312 witness. This distinguishes the two flag choices.",
+      "quantifiers": "Each occurrence is witnessed by three strictly increasing indices, all below the current stack length. The three flag choices are fixed by the two displayed equalities on p. 20.",
+      "scope_and_credit": "William Zhao's §2.1 specifies underlining. Lemma 2.2 and Corollary 2.3 already identify the classical and 31-2 tests and machines on distinct-entry words.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty stack accepts a new letter immediately. When the input is empty, the process returns the stack as the remaining output, including the case when both are empty.",
+      "clause": "right-greedy-stack",
+      "conclusion": "The first component of each push records all forced pops in order. The process appends those pops before the rest of the output, and returning the final stack drains it in top-to-bottom order.",
+      "definitions": "Figures 1–4 and §2.1 show the right-greedy rule. Cons onto the front proposes a push. A forbidden push emits the top and recursively retries the same input with the stack tail.",
+      "dependencies": "The push recursion decreases the stack length after each rejected trial. The outer recursion reduces the input after every accepted push, so each letter is consumed and emitted exactly once.",
+      "hypotheses": "The stack starts empty and is stored top first. Each rejection leaves the input letter pending, and a singleton stack is legal for every pattern in the conjecture.",
+      "nonvacuity": "At input [2,4,1,3], the proposed stack [3,1,4,2] blocks the classical push and the 31-2 push. The 3-12 stack accepts 3 there. This exercises both recursion branches.",
+      "quantifiers": "For each selected pattern, the machine consumes every letter of the input from left to right and processes all remaining stack entries after the last letter.",
+      "scope_and_credit": "The operation is Zhao's single restricted right-greedy stack from §1 and §2.1. The West pass appears through Lemma 3.1 in the sorting-class definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 and n=2 the first output is the reversal and cannot contain 231. At n=3 the input [1,3,2] gives [2,3,1] for every map and lies outside the classes.",
+      "clause": "permutation-and-sortability",
+      "conclusion": "By §3 and Lemma 3.1, 231 avoidance of the first output is equivalent to being sorted by s after the restricted stack. Negation of ZhaoContains231 therefore gives the intended membership predicate.",
+      "definitions": "List.Perm (List.range' 1 n) requires exactly the paper's labels, each once. ZhaoContains231 detects the second-smallest, largest, smallest pattern in that order by the inequalities a_k < a_i < a_j.",
+      "dependencies": "The bound k < word.length and the strict positional inequalities force all three List.getD accesses in bounds. List.Perm, list ranges, and set membership provide the standard list encoding.",
+      "hypotheses": "The first stack preserves the input multiset through pushes and pops, so its output is again in S_n. This is the domain on which the Knuth criterion determines whether West's map sends it to the identity.",
+      "nonvacuity": "The increasing input [1,…,n] gives decreasing output since its growing reverse stack has no 312 pattern. Its decreasing output avoids 231, so every positive-size class has a member.",
+      "quantifiers": "For a fixed n the sorting class is a set of input words. A word qualifies only if it permutes the n labels 1 through n and every candidate triple in its first output fails classical 231.",
+      "scope_and_credit": "Zhao defines Sort_n(SC_sigma) in §3 and attributes the classical 231 avoidance criterion to Knuth in Lemma 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 and n=2 all input permutations are in each class. The first possible exclusion at n=3 is exemplified by [1,3,2], which all three send to 231.",
+      "clause": "equality-of-sorting-classes",
+      "conclusion": "Lean expresses the two equalities with the classical class as their common left-hand side. Symmetry and transitivity recover the chain printed in Conjecture 5.1, and the printed chain implies both Lean equalities.",
+      "definitions": "Each class is the set of precisely the permutation inputs whose restricted stack output passes the Knuth criterion. All three class expressions use the same n and differ by the pattern flags.",
+      "dependencies": "Set equality is extensional. The source's Lemma 3.1 connects the common 231 test to the two-pass sorting condition.",
+      "hypotheses": "The only hypothesis on the size is 1 ≤ n. All membership conditions on a putative common input are contained in the sorting-class definitions.",
+      "nonvacuity": "Equal sets convey the same yes-or-no answer for each permutation. A matching cardinality alone would give less information, so the A202062 data in Table 2 supplies motivation only.",
+      "quantifiers": "Every positive integer size in §5 is a positive natural number in Lean. At each size, each equality compares membership across all input words at that size.",
+      "scope_and_credit": "This is the first displayed equality in Zhao's Conjecture 5.1. Corollary 2.3 gives the first comparison. The comparison involving 3-12 is part of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the singleton input [1] all outputs equal [1]. At n=2 the three outputs agree on each of the two permutations, as no tested stack word has three positions.",
+      "clause": "equality-of-outputs",
+      "conclusion": "The two list equalities recover the paper's second chain by symmetry and transitivity. They express agreement before the final West pass, which would give identity for every sortable input.",
+      "definitions": "The three zhaoSC terms are the actual top-to-bottom pop sequences of the first stacks. Equality of the first and second terms and of the first and third gives equality of all three lists.",
+      "dependencies": "The equality is ordinary list equality on the same original labels. The sorting-class predicate selects the inputs, while the stack recursion computes the intermediate lists being compared.",
+      "hypotheses": "The antecedent requires that the input permute 1 through n and that its classical first output avoid 231. The class equalities make this domain the common sorting class.",
+      "nonvacuity": "Input [2,4,1,3] gives [1,3,4,2] for 312 and 31-2 and [3,1,4,2] for 3-12. Both different outputs contain [3,4,2] in order, so the input is excluded by the stated hypothesis.",
+      "quantifiers": "For each positive n already fixed above, the last conjunct covers every member of the classical 312 sorting class, which is the domain explicitly given after ‘Furthermore’ in the fixed PDF.",
+      "scope_and_credit": "Zhao states the output equality as the second clause of Conjecture 5.1. His Corollary 2.3 proves the 312 and 31-2 comparison, and the pinned TrureTuring theorem proves both complete chains.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d5ba23d03fdc77a4642c4be515de74f3aa23c0829709e092218a0e9f73b89d56",
+  "repository": "lean4human/L4H-20261209-055402-155D-ZhaoThreeVincularStackSortingClassesAndOutputs",
+  "reviewer_operation": "site-review-Nn1GKtcEyd5IxtGs8xf0fcs1PBoz62qbf4HHmTVHJho",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed PDF arXiv:2410.17057v1, §5, p. 20, Conjecture 5.1, gives two chains of equalities with classical 312 first, underlined 31 second and underlined 12 third. Section 2.1 explains the underlining and §1 and its figures fix the right-greedy stack. Section 3 defines sorting through West's map, with Lemma 3.1 reducing that pass to classical 231 avoidance. The frozen Lean definitions implement these rules on one-line permutations of [n]. For every positive n, the target gives equality of the three sets and equality of the three first outputs on the classical class. Taking 312 as the common left-hand side yields exactly each printed chain. William Zhao is the sole author of this version. His Corollary 2.3 already gives the classical and 31-2 map agreement on all permutations. The later pinned TrureTuring declaration covers the comparison with 3-12 as well. The neighboring conjectures and the A202062 enumeration concern separate questions.",
+  "source_digest": "16f7976a79cba5893025584640fee49c0ebd2d34a5a7bc1681995d7d62b3190e",
+  "target_id": "proposition"
+}
